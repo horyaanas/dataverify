@@ -1,0 +1,500 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 2,
+    "identityHash": "dbf544af64fcb13c0f45c643e15a57ee",
+    "entities": [
+      {
+        "tableName": "workbooks",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `fileName` TEXT NOT NULL, `fileSizeBytes` INTEGER NOT NULL, `totalSheets` INTEGER NOT NULL, `totalRows` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL, `updatedAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileName",
+            "columnName": "fileName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fileSizeBytes",
+            "columnName": "fileSizeBytes",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalSheets",
+            "columnName": "totalSheets",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalRows",
+            "columnName": "totalRows",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "updatedAt",
+            "columnName": "updatedAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "worksheets",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `workbookId` INTEGER NOT NULL, `sheetName` TEXT NOT NULL, `sheetIndex` INTEGER NOT NULL, `rowCount` INTEGER NOT NULL, `columnCount` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "workbookId",
+            "columnName": "workbookId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sheetName",
+            "columnName": "sheetName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sheetIndex",
+            "columnName": "sheetIndex",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rowCount",
+            "columnName": "rowCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "columnCount",
+            "columnName": "columnCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_worksheets_workbookId",
+            "unique": false,
+            "columnNames": [
+              "workbookId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_worksheets_workbookId` ON `${TABLE_NAME}` (`workbookId`)"
+          }
+        ]
+      },
+      {
+        "tableName": "columns",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `worksheetId` INTEGER NOT NULL, `columnName` TEXT NOT NULL, `columnIndex` INTEGER NOT NULL, `dataType` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worksheetId",
+            "columnName": "worksheetId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "columnName",
+            "columnName": "columnName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "columnIndex",
+            "columnName": "columnIndex",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "dataType",
+            "columnName": "dataType",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_columns_worksheetId_columnIndex",
+            "unique": false,
+            "columnNames": [
+              "worksheetId",
+              "columnIndex"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_columns_worksheetId_columnIndex` ON `${TABLE_NAME}` (`worksheetId`, `columnIndex`)"
+          }
+        ]
+      },
+      {
+        "tableName": "data_rows",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `worksheetId` INTEGER NOT NULL, `rowIndex` INTEGER NOT NULL, `rowDataJson` TEXT NOT NULL, `primarySearchText` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "worksheetId",
+            "columnName": "worksheetId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rowIndex",
+            "columnName": "rowIndex",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "rowDataJson",
+            "columnName": "rowDataJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "primarySearchText",
+            "columnName": "primarySearchText",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_data_rows_worksheetId_rowIndex",
+            "unique": false,
+            "columnNames": [
+              "worksheetId",
+              "rowIndex"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_data_rows_worksheetId_rowIndex` ON `${TABLE_NAME}` (`worksheetId`, `rowIndex`)"
+          },
+          {
+            "name": "index_data_rows_worksheetId_primarySearchText",
+            "unique": false,
+            "columnNames": [
+              "worksheetId",
+              "primarySearchText"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_data_rows_worksheetId_primarySearchText` ON `${TABLE_NAME}` (`worksheetId`, `primarySearchText`)"
+          }
+        ]
+      },
+      {
+        "tableName": "data_rows_fts",
+        "createSql": "CREATE VIRTUAL TABLE IF NOT EXISTS `${TABLE_NAME}` USING FTS4(`primarySearchText` TEXT NOT NULL, content=`data_rows`)",
+        "fields": [
+          {
+            "fieldPath": "primarySearchText",
+            "columnName": "primarySearchText",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": []
+        },
+        "ftsVersion": "FTS4",
+        "ftsOptions": {
+          "tokenizer": "simple",
+          "tokenizerArgs": [],
+          "contentTable": "data_rows",
+          "languageIdColumnName": "",
+          "matchInfo": "FTS4",
+          "notIndexedColumns": [],
+          "prefixSizes": [],
+          "preferredOrder": "ASC"
+        },
+        "contentSyncTriggers": [
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_data_rows_fts_BEFORE_UPDATE BEFORE UPDATE ON `data_rows` BEGIN DELETE FROM `data_rows_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_data_rows_fts_BEFORE_DELETE BEFORE DELETE ON `data_rows` BEGIN DELETE FROM `data_rows_fts` WHERE `docid`=OLD.`rowid`; END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_data_rows_fts_AFTER_UPDATE AFTER UPDATE ON `data_rows` BEGIN INSERT INTO `data_rows_fts`(`docid`, `primarySearchText`) VALUES (NEW.`rowid`, NEW.`primarySearchText`); END",
+          "CREATE TRIGGER IF NOT EXISTS room_fts_content_sync_data_rows_fts_AFTER_INSERT AFTER INSERT ON `data_rows` BEGIN INSERT INTO `data_rows_fts`(`docid`, `primarySearchText`) VALUES (NEW.`rowid`, NEW.`primarySearchText`); END"
+        ]
+      },
+      {
+        "tableName": "saved_comparisons",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `title` TEXT NOT NULL, `sourceWorkbookName` TEXT NOT NULL, `sourceSheetName` TEXT NOT NULL, `targetWorkbookName` TEXT NOT NULL, `targetSheetName` TEXT NOT NULL, `sourceColumnName` TEXT NOT NULL, `targetColumnName` TEXT NOT NULL, `totalSourceRows` INTEGER NOT NULL, `fullMatchCount` INTEGER NOT NULL, `partialMatchCount` INTEGER NOT NULL, `unmatchedCount` INTEGER NOT NULL, `ambiguousCount` INTEGER NOT NULL, `createdAt` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "title",
+            "columnName": "title",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceWorkbookName",
+            "columnName": "sourceWorkbookName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceSheetName",
+            "columnName": "sourceSheetName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetWorkbookName",
+            "columnName": "targetWorkbookName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetSheetName",
+            "columnName": "targetSheetName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceColumnName",
+            "columnName": "sourceColumnName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "targetColumnName",
+            "columnName": "targetColumnName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalSourceRows",
+            "columnName": "totalSourceRows",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fullMatchCount",
+            "columnName": "fullMatchCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "partialMatchCount",
+            "columnName": "partialMatchCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "unmatchedCount",
+            "columnName": "unmatchedCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "ambiguousCount",
+            "columnName": "ambiguousCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "comparison_results",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `comparisonId` INTEGER NOT NULL, `sourceRowId` INTEGER NOT NULL, `matchedRowId` INTEGER, `sourceName` TEXT NOT NULL, `matchedName` TEXT, `matchLevelDescription` TEXT NOT NULL, `matchedPartsCount` INTEGER NOT NULL, `totalPartsCount` INTEGER NOT NULL, `score` REAL NOT NULL, `matchType` TEXT NOT NULL, `tokenDetailsJson` TEXT NOT NULL, `candidateRank` INTEGER NOT NULL, `alternativesJson` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "comparisonId",
+            "columnName": "comparisonId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceRowId",
+            "columnName": "sourceRowId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedRowId",
+            "columnName": "matchedRowId",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "sourceName",
+            "columnName": "sourceName",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedName",
+            "columnName": "matchedName",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "matchLevelDescription",
+            "columnName": "matchLevelDescription",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchedPartsCount",
+            "columnName": "matchedPartsCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "totalPartsCount",
+            "columnName": "totalPartsCount",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "score",
+            "columnName": "score",
+            "affinity": "REAL",
+            "notNull": true
+          },
+          {
+            "fieldPath": "matchType",
+            "columnName": "matchType",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tokenDetailsJson",
+            "columnName": "tokenDetailsJson",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "candidateRank",
+            "columnName": "candidateRank",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alternativesJson",
+            "columnName": "alternativesJson",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_comparison_results_comparisonId",
+            "unique": false,
+            "columnNames": [
+              "comparisonId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comparison_results_comparisonId` ON `${TABLE_NAME}` (`comparisonId`)"
+          },
+          {
+            "name": "index_comparison_results_comparisonId_matchType",
+            "unique": false,
+            "columnNames": [
+              "comparisonId",
+              "matchType"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_comparison_results_comparisonId_matchType` ON `${TABLE_NAME}` (`comparisonId`, `matchType`)"
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'dbf544af64fcb13c0f45c643e15a57ee')"
+    ]
+  }
+}
